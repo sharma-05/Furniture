@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE | Collections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1A1A1A;
+            color: #F5F5F5;
+        }
+        .collection-card:hover .collection-image {
+            transform: scale(1.03);
+            transition: transform 0.3s ease;
+        }
+        .nav-overlay {
+            backdrop-filter: blur(10px);
+            background-color: rgba(26, 26, 26, 0.95);
+        }
+        .gold-accent {
+            color: #D4AF37;
+        }
+        .gold-border {
+            border-color: #D4AF37;
+        }
+        .gold-bg {
+            background-color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 py-6 px-6 lg:px-12 flex justify-between items-center">
+        <div class="text-2xl font-bold gold-accent">LUXE</div>
+        <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:gold-accent transition">Home</a>
+            <a href="product.html" class="block">
+                <div class="collection-card overflow-hidden" data-aos="fade-up">
+            <a href="collection.html" class="hover:gold-accent transition">Collections</a>
+            <a href="about.html" class="hover:gold-accent transition">About</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <i data-feather="search" class="cursor-pointer hover:gold-accent transition"></i>
+            <i data-feather="shopping-bag" class="cursor-pointer hover:gold-accent transition"></i>
+            <button id="menu-toggle" class="md:hidden">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="nav-overlay fixed inset-0 z-40 flex items-center justify-center hidden">
+        <div class="absolute top-0 right-0 p-6">
+            </a>
+            <button id="menu-close">
+                <i data-feather="x" class="text-3xl"></i>
+            </button>
+        </div>
+        <div class="text-center space-y-8">
+            <a href="index.html" class="block text-3xl hover:gold-accent transition">Home</a>
+            <a href="shop.html" class="block text-3xl hover:gold-accent transition">Shop</a>
+            <a href="collection.html" class="block text-3xl hover:gold-accent transition">Collections</a>
+            <a href="about.html" class="block text-3xl hover:gold-accent transition">About</a>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <section class="pt-24 pb-8 px-6">
+        <div class="container mx-auto">
+            <nav class="text-sm">
+                <a href="index.html" class="text-gray-400 hover:gold-accent transition">Home</a>
+                <span class="text-gray-500 mx-2">/</span>
+                <span class="text-gray-200">Collections</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Collections Header -->
+    <section class="py-8 px-6">
+        <div class="container mx-auto">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4 font-serif">Our Collections</h1>
+            <p class="text-gray-400 max-w-3xl">Discover our thoughtfully curated collections, each telling a unique story through exceptional design and craftsmanship.</p>
+        </div>
+    </section>
+
+    <!-- Collections Grid -->
+    <section class="py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Collection 1 -->
+                <div class="collection-card overflow-hidden" data-aos="fade-up">
+                    <div class="h-96 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/minimal/640x360/20" alt="Minimalist Living" class="w-full h-full object-cover collection-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Explore Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-xl font-bold">Minimalist Living</h3>
+                        <p class="text-gray-400 mt-2">Clean lines and functional design for contemporary spaces.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm text-gray-500">12 products</span>
+                            <span class="font-bold">$8,499</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collection 2 -->
+                <div class="collection-card overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-96 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/21" alt="Natural Elements" class="w-full h-full object-cover collection-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Explore Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-xl font-bold">Natural Elements</h3>
+                        <p class="text-gray-400 mt-2">Organic materials and earthy tones for a grounded aesthetic.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm text-gray-500">9 products</span>
+                            <span class="font-bold">$6,749</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collection 3 -->
+                <div class="collection-card overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-96 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/abstract/640x360/22" alt="Abstract Artistry" class="w-full h-full object-cover collection-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Explore Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-xl font-bold">Abstract Artistry</h3>
+                        <p class="text-gray-400 mt-2">Bold forms and sculptural pieces that make a statement.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm text-gray-500">15 products</span>
+                            <span class="font-bold">$12,299</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collection 4 -->
+                <div class="collection-card overflow-hidden" data-aos="fade-up">
+                    <div class="h-96 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/vintage/640x360/23" alt="Heritage Collection" class="w-full h-full object-cover collection-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Explore Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-xl font-bold">Heritage Collection</h3>
+                        <p class="text-gray-400 mt-2">Timeless pieces inspired by traditional craftsmanship.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm text-gray-500">7 products</span>
+                            <span class="font-bold">$9,899</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collection 5 -->
+                <div class="collection-card overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-96 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/technology/640x360/24" alt="Modern Tech" class="w-full h-full object-cover collection-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Explore Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-xl font-bold">Modern Tech</h3>
+                        <p class="text-gray-400 mt-2">Sleek integration of technology with premium design.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm text-gray-500">11 products</span>
+                            <span class="font-bold">$7,599</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collection 6 -->
+                <div class="collection-card overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-96 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/monochrome/640x360/25" alt="Monochrome Series" class="w-full h-full object-cover collection-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Explore Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-xl font-bold">Monochrome Series</h3>
+                        <p class="text-gray-400 mt-2">Sophisticated black and white pieces for elegant spaces.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm text-gray-500">8 products</span>
+                            <span class="font-bold">$5,399</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto max-w-4xl text-center" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 font-serif">Stay Updated</h2>
+            <p class="text-gray-400 mb-8">Subscribe to our newsletter for exclusive offers, new arrivals, and design inspiration.</p>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 bg-gray-800 border border-gray-700 focus:gold-border focus:outline-none">
+                <button class="px-6 py-3 gold-bg text-black font-bold hover:bg-opacity-90 transition">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 gold-accent">LUXE</h3>
+                    <p class="text-gray-400">Elevating homes with exceptional design since 2015.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="shop.html" class="text-gray-400 hover:gold-accent transition">All Products</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:gold-accent transition">Collections</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2023 LUXE. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        feather.replace();
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+    </script>
+</body>
+</html>

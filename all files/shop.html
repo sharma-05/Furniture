@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE | Shop Premium Home Goods</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/shop.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <!--#include file="src/components/navbar.html" -->
+    <!-- Cart Modal -->
+    <!--#include file="src/components/cart-modal.html" -->
+
+    <!-- Breadcrumb -->
+    <section class="pt-24 pb-8 px-6">
+        <div class="container mx-auto">
+            <nav class="text-sm">
+                <a href="index.html" class="text-gray-400 hover:gold-accent transition">Home</a>
+                <span class="text-gray-500 mx-2">/</span>
+                <span class="text-gray-200">Shop</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Shop Header -->
+    <section class="py-8 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 md:mb-0 font-serif">All Products</h1>
+                <div class="flex items-center">
+                    <span class="mr-4 text-gray-400">Sort by:</span>
+                    <select class="bg-gray-800 border border-gray-700 px-3 py-2 focus:gold-border focus:outline-none">
+                        <option>Featured</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest Arrivals</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-4 px-6 bg-gray-900">
+        <div class="container mx-auto">
+            <div class="flex flex-wrap gap-2">
+                <button class="px-4 py-2 border gold-border filter-active">All</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Furniture</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Lighting</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Decor</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Kitchen</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Textiles</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <a href="product.html?name=Modern%20Lounge%20Chair&price=1299&image=http://static.photos/furniture/640x360/10&desc=Handcrafted%20leather%20seating" class="block">
+                    <div class="product-card overflow-hidden" data-aos="fade-up">
+                        <div class="h-80 bg-gray-800 relative overflow-hidden">
+                            <img src="http://static.photos/furniture/640x360/10" alt="Modern Lounge Chair" class="w-full h-full object-cover product-image transition">
+                            <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                                <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-bold">Modern Lounge Chair</h3>
+                            <p class="text-gray-400 text-sm">Handcrafted leather seating</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="font-bold">$1,299</span>
+                                <button class="text-gray-400 hover:gold-accent transition">
+                                    <i data-feather="heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 2 -->
+                <a href="product.html?name=Artisan%20Table%20Lamp&price=449&image=http://static.photos/lighting/640x360/11&desc=Hand-blown%20glass%20design" class="block">
+                    <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-80 bg-gray-800 relative overflow-hidden">
+                            <img src="http://static.photos/lighting/640x360/11" alt="Artisan Table Lamp" class="w-full h-full object-cover product-image transition">
+                            <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                                <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-bold">Artisan Table Lamp</h3>
+                            <p class="text-gray-400 text-sm">Hand-blown glass design</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="font-bold">$449</span>
+                                <button class="text-gray-400 hover:gold-accent transition">
+                                    <i data-feather="heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 3 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/decor/640x360/12" alt="Ceramic Vase Set" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold">Ceramic Vase Set</h3>
+                        <p class="text-gray-400 text-sm">Set of 3 hand-thrown vases</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold">$279</span>
+                            <button class="text-gray-400 hover:gold-accent transition">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/kitchen/640x360/13" alt="Marble Cutting Board" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold">Marble Cutting Board</h3>
+                        <p class="text-gray-400 text-sm">Premium Italian marble</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold">$189</span>
+                            <button class="text-gray-400 hover:gold-accent transition">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/textiles/640x360/14" alt="Linen Throw Blanket" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold">Linen Throw Blanket</h3>
+                        <p class="text-gray-400 text-sm">Organic Belgian linen</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold">$159</span>
+                            <button class="text-gray-400 hover:gold-accent transition">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/furniture/640x360/15" alt="Minimalist Side Table" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold">Minimalist Side Table</h3>
+                        <p class="text-gray-400 text-sm">Solid oak construction</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold">$599</span>
+                            <button class="text-gray-400 hover:gold-accent transition">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/lighting/640x360/16" alt="Pendant Light Fixture" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold">Pendant Light Fixture</h3>
+                        <p class="text-gray-400 text-sm">Brushed brass finish</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold">$349</span>
+                            <button class="text-gray-400 hover:gold-accent transition">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/decor/640x360/17" alt="Sculptural Wall Art" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold">Sculptural Wall Art</h3>
+                        <p class="text-gray-400 text-sm">Hand-forged steel sculpture</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold">$799</span>
+                            <button class="text-gray-400 hover:gold-accent transition">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-16">
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">1</button>
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">2</button>
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">3</button>
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto max-w-4xl text-center" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 font-serif">Stay Updated</h2>
+            <p class="text-gray-400 mb-8">Subscribe to our newsletter for exclusive offers, new arrivals, and design inspiration.</p>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 bg-gray-800 border border-gray-700 focus:gold-border focus:outline-none">
+                <button class="px-6 py-3 gold-bg text-black font-bold hover:bg-opacity-90 transition">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 gold-accent">LUXE</h3>
+                    <p class="text-gray-400">Elevating homes with exceptional design since 2015.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="shop.html" class="text-gray-400 hover:gold-accent transition">All Products</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Best Sellers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2023 LUXE. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/js/main.js"></script>
+    <script src="src/js/cart.js"></script>
+</body>
+</html>

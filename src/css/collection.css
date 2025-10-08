@@ -1,0 +1,2 @@
+/* Collection page specific styles for LUXE */
+.collection-card:hover .collection-image { transform: scale(1.03); transition: transform 0.3s ease; }

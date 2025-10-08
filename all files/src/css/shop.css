@@ -1,0 +1,2 @@
+/* Shop page specific styles for LUXE */
+.product-card:hover .product-image { transform: scale(1.03); transition: transform 0.3s ease; }

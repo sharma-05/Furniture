@@ -1,0 +1,12 @@
+/* Main site styles for LUXE */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #1A1A1A;
+    color: #F5F5F5;
+}
+.gold-accent { color: #D4AF37; }
+.gold-border { border-color: #D4AF37; }
+.gold-bg { background-color: #D4AF37; }
+.nav-overlay { backdrop-filter: blur(10px); background-color: rgba(26, 26, 26, 0.95); }
+.product-card:hover .product-image, .collection-card:hover .collection-image { transform: scale(1.03); transition: transform 0.3s ease; }
+.hero-bg { background-image: linear-gradient(to bottom, rgba(26, 26, 26, 0.2), rgba(26, 26, 26, 1)), url('http://static.photos/minimal/1200x630/42'); background-size: cover; background-position: center; }

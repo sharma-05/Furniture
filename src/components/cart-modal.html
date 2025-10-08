@@ -1,0 +1,186 @@
+<!-- Cart modal component for LUXE -->
+<div id="cart-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-start justify-center z-50 hidden opacity-0 transition-opacity duration-300 pt-20">
+    <div class="bg-[#0A0A0A] rounded-lg w-full max-w-lg relative border border-white/10 transform translate-y-[-20px] transition-transform duration-300">
+        <!-- Header -->
+        <div class="p-6 border-b border-white/10 flex justify-between items-center">
+            <h2 class="text-2xl font-serif gold-accent">Shopping Cart</h2>
+            <button id="close-cart" class="hover:gold-accent transition-colors">
+                <i data-feather="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items" class="max-h-[60vh] overflow-y-auto px-6 py-4">
+            <!-- Items will be dynamically added here -->
+        </div>
+
+        <!-- Summary -->
+        <div class="border-t border-white/10 p-6">
+            <div class="flex justify-between mb-4">
+                <span class="text-gray-400">Subtotal</span>
+                <span class="text-xl font-serif cart-subtotal">$0.00</span>
+            </div>
+            <div class="flex justify-between mb-6">
+                <span class="text-gray-400">Tax (10%)</span>
+                <span class="text-xl font-serif cart-tax">$0.00</span>
+            </div>
+            <div class="flex justify-between mb-8">
+                <span class="text-white text-lg">Total</span>
+                <span class="text-2xl font-serif gold-accent cart-total">$0.00</span>
+            </div>
+            <div class="flex gap-4">
+                <button id="clear-cart" class="flex-1 btn-outline">Clear Cart</button>
+                <a href="/checkout.html" class="flex-1 btn-primary text-center">Checkout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="cart-item-template">
+    <div class="cart-item flex gap-4 py-4 border-b border-white/10 group">
+        <img class="w-24 h-24 object-cover rounded-lg" src="" alt="">
+        <div class="flex-1">
+            <h3 class="font-serif mb-1"></h3>
+            <p class="text-sm text-gray-400 mb-2"></p>
+            <div class="flex items-center gap-3">
+                <button class="quantity-btn minus w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:border-[#D4AF37] transition-colors">
+                    <i data-feather="minus" class="w-4 h-4"></i>
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn plus w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:border-[#D4AF37] transition-colors">
+                    <i data-feather="plus" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+        <div class="flex flex-col items-end justify-between">
+            <span class="item-price font-serif"></span>
+            <button class="remove-item opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-red-500">
+                <i data-feather="trash-2" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+</template>
+
+<script>
+    const cartModal = document.getElementById('cart-modal');
+    const closeCart = document.getElementById('close-cart');
+    const clearCart = document.getElementById('clear-cart');
+    const cartItems = document.getElementById('cart-items');
+    const template = document.getElementById('cart-item-template');
+
+    // Show/hide cart modal
+    function toggleCart(show = true) {
+        if (show) {
+            cartModal.classList.remove('hidden');
+            setTimeout(() => {
+                cartModal.classList.remove('opacity-0');
+                cartModal.querySelector('.max-w-lg').classList.remove('translate-y-[-20px]');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        } else {
+            cartModal.classList.add('opacity-0');
+            cartModal.querySelector('.max-w-lg').classList.add('translate-y-[-20px]');
+            setTimeout(() => {
+                cartModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+    }
+
+    // Format price
+    function formatPrice(price) {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD'
+        }).format(price);
+    }
+
+    // Update cart totals
+    function updateCartTotals() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const tax = subtotal * 0.1;
+        const total = subtotal + tax;
+
+        document.querySelector('.cart-subtotal').textContent = formatPrice(subtotal);
+        document.querySelector('.cart-tax').textContent = formatPrice(tax);
+        document.querySelector('.cart-total').textContent = formatPrice(total);
+
+        // Update cart count in navbar
+        const event = new Event('storage');
+        window.dispatchEvent(event);
+    }
+
+    // Render cart items
+    function renderCartItems() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        cartItems.innerHTML = '';
+
+        if (cart.length === 0) {
+            cartItems.innerHTML = `
+                <div class="text-center py-12">
+                    <i data-feather="shopping-bag" class="w-16 h-16 mx-auto text-gray-600 mb-4"></i>
+                    <p class="text-gray-400">Your cart is empty</p>
+                </div>
+            `;
+            feather.replace();
+            return;
+        }
+
+        cart.forEach(item => {
+            const clone = template.content.cloneNode(true);
+            const itemEl = clone.querySelector('.cart-item');
+            
+            itemEl.querySelector('img').src = item.image;
+            itemEl.querySelector('img').alt = item.name;
+            itemEl.querySelector('h3').textContent = item.name;
+            itemEl.querySelector('p').textContent = item.desc;
+            itemEl.querySelector('.quantity').textContent = item.quantity;
+            itemEl.querySelector('.item-price').textContent = formatPrice(item.price * item.quantity);
+
+            // Add event listeners
+            itemEl.querySelector('.minus').addEventListener('click', () => updateQuantity(item.id, -1));
+            itemEl.querySelector('.plus').addEventListener('click', () => updateQuantity(item.id, 1));
+            itemEl.querySelector('.remove-item').addEventListener('click', () => removeItem(item.id));
+
+            cartItems.appendChild(clone);
+        });
+
+        feather.replace();
+        updateCartTotals();
+    }
+
+    // Update item quantity
+    function updateQuantity(id, change) {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const itemIndex = cart.findIndex(item => item.id === id);
+        
+        if (itemIndex > -1) {
+            cart[itemIndex].quantity = Math.max(1, cart[itemIndex].quantity + change);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCartItems();
+        }
+    }
+
+    // Remove item from cart
+    function removeItem(id) {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const newCart = cart.filter(item => item.id !== id);
+        localStorage.setItem('cart', JSON.stringify(newCart));
+        renderCartItems();
+    }
+
+    // Event listeners
+    closeCart.addEventListener('click', () => toggleCart(false));
+    clearCart.addEventListener('click', () => {
+        localStorage.setItem('cart', '[]');
+        renderCartItems();
+    });
+
+    cartModal.addEventListener('click', (e) => {
+        if (e.target === cartModal) toggleCart(false);
+    });
+
+    // Initialize
+    renderCartItems();
+</script>

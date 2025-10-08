@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Modern Lounge Chair",
+    "price": 1299,
+    "image": "http://static.photos/furniture/640x360/10",
+    "desc": "Handcrafted leather seating"
+  },
+  {
+    "name": "Artisan Table Lamp",
+    "price": 449,
+    "image": "http://static.photos/lighting/640x360/11",
+    "desc": "Hand-blown glass design"
+  },
+  {
+    "name": "Ceramic Vase Set",
+    "price": 279,
+    "image": "http://static.photos/decor/640x360/12",
+    "desc": "Set of 3 hand-thrown vases"
+  },
+  {
+    "name": "Marble Cutting Board",
+    "price": 189,
+    "image": "http://static.photos/kitchen/640x360/13",
+    "desc": "Premium Italian marble"
+  },
+  {
+    "name": "Linen Throw Blanket",
+    "price": 159,
+    "image": "http://static.photos/textiles/640x360/14",
+    "desc": "Organic Belgian linen"
+  },
+  {
+    "name": "Minimalist Side Table",
+    "price": 599,
+    "image": "http://static.photos/furniture/640x360/15",
+    "desc": "Solid oak construction"
+  },
+  {
+    "name": "Pendant Light Fixture",
+    "price": 349,
+    "image": "http://static.photos/lighting/640x360/16",
+    "desc": "Brushed brass finish"
+  },
+  {
+    "name": "Sculptural Wall Art",
+    "price": 799,
+    "image": "http://static.photos/decor/640x360/17",
+    "desc": "Hand-forged steel sculpture"
+  }
+]

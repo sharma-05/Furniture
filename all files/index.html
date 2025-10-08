@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE | Premium Home Goods</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <!--#include file="src/components/navbar.html" -->
+    <!-- Cart Modal -->
+    <!--#include file="src/components/cart-modal.html" -->
+
+    <!-- Hero Section -->
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-lg p-8 w-full max-w-md relative">
+            <button id="close-cart" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">&times;</button>
+            <h2 class="text-2xl font-bold mb-6 gold-accent">Your Cart</h2>
+            <div id="cart-items"></div>
+            <div class="mt-6 flex justify-end">
+                <button id="clear-cart" class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Clear Cart</button>
+            </div>
+        </div>
+    </div>
+    <section class="hero-bg h-screen flex items-center justify-center relative overflow-hidden" id="hero">
+        <div class="absolute inset-0" id="vanta-bg"></div>
+        <div class="container mx-auto px-6 z-10" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-center font-serif">Crafting Timeless Elegance</h1>
+            <p class="text-xl md:text-2xl text-center max-w-2xl mx-auto mb-10">Discover our curated collection of artisanal home goods designed to elevate your living space.</p>
+            <div class="flex justify-center">
+                <button class="px-8 py-3 gold-bg text-black font-bold hover:bg-opacity-90 transition">Explore Collections</button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-feather="chevron-down" class="text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center font-serif" data-aos="fade-up">Featured Collections</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Collection 1 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/furniture/640x360/1" alt="Modern Furniture" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">View Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-xl font-bold">Modern Furniture</h3>
+                        <p class="text-gray-400">12 items</p>
+                    </div>
+                </div>
+
+                <!-- Collection 2 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/lighting/640x360/2" alt="Artisanal Lighting" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">View Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-xl font-bold">Artisanal Lighting</h3>
+                        <p class="text-gray-400">8 items</p>
+                    </div>
+                </div>
+
+                <!-- Collection 3 -->
+                <div class="product-card overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-80 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/decor/640x360/3" alt="Unique Decor" class="w-full h-full object-cover product-image transition">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">View Collection</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-xl font-bold">Unique Decor</h3>
+                        <p class="text-gray-400">15 items</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10" data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 font-serif">Our Craftsmanship</h2>
+                    <p class="text-gray-400 mb-6">Each piece in our collection is meticulously crafted by skilled artisans who combine traditional techniques with contemporary design.</p>
+                    <p class="text-gray-400 mb-8">We source only the finest materials, ensuring that every product meets our exacting standards of quality and durability.</p>
+                    <button class="px-6 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Learn More</button>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <img src="http://static.photos/workspace/640x360/4" alt="Craftsmanship" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl text-center" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 font-serif">Stay Updated</h2>
+            <p class="text-gray-400 mb-8">Subscribe to our newsletter for exclusive offers, new arrivals, and design inspiration.</p>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 bg-gray-800 border border-gray-700 focus:gold-border focus:outline-none">
+                <button class="px-6 py-3 gold-bg text-black font-bold hover:bg-opacity-90 transition">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 gold-accent">LUXE</h3>
+                    <p class="text-gray-400">Elevating homes with exceptional design since 2015.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">All Products</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Best Sellers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2023 LUXE. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Cart Logic ---
+        function getCart() {
+            return JSON.parse(localStorage.getItem('cart') || '[]');
+        }
+        function setCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        function updateCartCount() {
+            const count = getCart().reduce((sum, item) => sum + item.quantity, 0);
+            let cartIcon = document.getElementById('cart-icon-count');
+            if (!cartIcon) {
+                const nav = document.querySelector('.flex.items-center.space-x-4');
+                const icon = document.createElement('div');
+                icon.innerHTML = `<span id="cart-icon-count" class="absolute -top-2 -right-2 bg-gold-bg text-black text-xs rounded-full px-2 py-0.5">${count}</span>`;
+                nav.querySelector('[data-feather="shopping-bag"]').parentElement.style.position = 'relative';
+                nav.querySelector('[data-feather="shopping-bag"]').parentElement.appendChild(icon.firstChild);
+            } else {
+                cartIcon.textContent = count;
+            }
+        }
+        function renderCart() {
+            const cart = getCart();
+            const cartItems = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-400">Your cart is empty.</p>';
+                return;
+            }
+            cartItems.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center mb-4">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded mr-4">
+                    <div class="flex-1">
+                        <div class="font-bold">${item.name}</div>
+                        <div class="text-gray-400">Qty: ${item.quantity}</div>
+                        <div class="text-gray-400">$${item.price}</div>
+                    </div>
+                    <button data-remove="${idx}" class="ml-4 text-red-400 hover:text-red-600">Remove</button>
+                </div>
+            `).join('');
+        }
+        function showCart() {
+            renderCart();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+        function hideCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            // Cart icon click
+            document.querySelectorAll('[data-feather="shopping-bag"]').forEach(icon => {
+                icon.parentElement.addEventListener('click', showCart);
+            });
+            document.getElementById('close-cart').onclick = hideCart;
+            document.getElementById('clear-cart').onclick = function() {
+                setCart([]); updateCartCount(); renderCart();
+            };
+            document.getElementById('cart-items').onclick = function(e) {
+                if (e.target.dataset.remove !== undefined) {
+                    let cart = getCart();
+                    cart.splice(Number(e.target.dataset.remove), 1);
+                    setCart(cart); updateCartCount(); renderCart();
+                }
+            };
+        });
+    </script>
+    <script src="src/js/main.js"></script>
+    <script src="src/js/cart.js"></script>
+</body>
+</html>

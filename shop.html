@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE | Shop Premium Home Goods</title>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/shop.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="/src/js/cart.js" type="module"></script>
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            feather.replace();
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-out',
+                once: true
+            });
+        });
+    </script>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <div id="navbar-container"></div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="min-h-screen px-4 text-center">
+            <!-- Background overlay -->
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true" onclick="hideCart()">
+                <div class="absolute inset-0 opacity-75"></div>
+            </div>
+
+            <!-- Modal panel -->
+            <div class="inline-block h-screen align-middle">&#8203;</div>
+            <div class="bg-[#1a1a1a] inline-block w-full max-w-lg p-6 my-8 text-left align-middle rounded-lg shadow-xl transform transition-all translate-y-[-20px]">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-serif">Shopping Cart</h3>
+                    <button onclick="hideCart()" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+
+                <!-- Cart items will be inserted here -->
+                <div id="cart-items" class="space-y-4 max-h-[60vh] overflow-y-auto">
+                    <!-- Cart items will be dynamically added here -->
+                </div>
+
+                <!-- Cart footer -->
+                <div class="mt-6 pt-6 border-t border-white/10">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gray-400">Subtotal</span>
+                        <span class="text-xl font-serif gold-accent" id="cart-subtotal">$0.00</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Shipping and tax will be calculated at checkout</p>
+                    <div class="space-y-2">
+                        <a href="/checkout.html" class="w-full btn-primary block text-center">Proceed to Checkout</a>
+                        <button onclick="hideCart()" class="w-full btn-secondary">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <section class="pt-24 pb-8 px-6">
+        <div class="container mx-auto">
+            <nav class="text-sm">
+                <a href="index.html" class="text-gray-400 hover:gold-accent transition">Home</a>
+                <span class="text-gray-500 mx-2">/</span>
+                <span class="text-gray-200">Shop</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Shop Header -->
+    <section class="py-8 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 md:mb-0 font-serif" data-aos="fade-right">All Products</h1>
+                <div class="flex items-center" data-aos="fade-left">
+                    <span class="mr-4 text-gray-400">Sort by:</span>
+                    <select class="bg-gray-800 border border-gray-700 px-3 py-2 focus:gold-border focus:outline-none">
+                        <option>Featured</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest Arrivals</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-4 px-6 bg-gray-900">
+        <div class="container mx-auto">
+            <div class="flex flex-wrap gap-2" data-aos="fade-up">
+                <button class="px-4 py-2 border gold-border filter-active">All</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Furniture</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Lighting</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Decor</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Kitchen</button>
+                <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Textiles</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="py-12 px-6">
+        <div class="container mx-auto">
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be injected here from /src/data/products.json -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-16" data-aos="fade-up">
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">1</button>
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">2</button>
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">3</button>
+                    <button class="px-4 py-2 border border-gray-700 hover:border-gold-border transition">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto max-w-4xl text-center" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 font-serif">Stay Updated</h2>
+            <p class="text-gray-400 mb-8">Subscribe to our newsletter for exclusive offers, new arrivals, and design inspiration.</p>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 bg-gray-800 border border-gray-700 focus:gold-border focus:outline-none">
+                <button class="px-6 py-3 gold-bg text-black font-bold hover:bg-opacity-90 transition">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 gold-accent">LUXE</h3>
+                    <p class="text-gray-400">Elevating homes with exceptional design since 2015.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="shop.html" class="text-gray-400 hover:gold-accent transition">All Products</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Best Sellers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2023 LUXE. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+      import '/src/js/main.js';
+      import '/src/js/cart.js';
+      // Dynamically load navbar and cart modal
+      fetch('/src/components/navbar.html').then(r => r.text()).then(html => {
+        document.getElementById('navbar-container').innerHTML = html;
+      });
+      fetch('/src/components/cart-modal.html').then(r => r.text()).then(html => {
+        document.getElementById('cart-modal-container').innerHTML = html;
+      });
+      AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+      feather.replace();
+                    // Render products dynamically
+                    fetch('/src/data/products.json')
+                        .then(r => r.json())
+                        .then(products => {
+                            // merge in-memory overrides (from admin UI) stored in localStorage
+                            try {
+                                const overrides = JSON.parse(localStorage.getItem('products_override') || 'null');
+                                if (Array.isArray(overrides)) {
+                                    overrides.forEach(o => {
+                                        const idx = products.findIndex(p => String(p.id) === String(o.id));
+                                        if (idx > -1) products[idx] = { ...products[idx], ...o };
+                                    });
+                                }
+                            } catch (e) { /* ignore overrides parse errors */ }
+                    const grid = document.getElementById('products-grid');
+                    products.forEach((p, i) => {
+                        const card = document.createElement('div');
+                        card.className = 'product-card overflow-hidden';
+                        card.setAttribute('data-aos','zoom-in');
+                        if (i % 4 !== 0) card.setAttribute('data-aos-delay', String((i % 4) * 100));
+                        // build responsive src/srcset using the Unsplash width param when present
+                        const makeSrcSet = (url) => {
+                            try {
+                                const u = new URL(url);
+                                const params = u.searchParams;
+                                const baseW = params.get('w') ? Number(params.get('w')) : 1200;
+                                const w1 = baseW;
+                                const w2 = baseW * 2;
+                                params.set('w', w1);
+                                const src1 = u.toString();
+                                params.set('w', w2);
+                                const src2 = u.toString();
+                                return `${src1} ${w1}w, ${src2} ${w2}w`;
+                            } catch (e) {
+                                return `${url} 1x`;
+                            }
+                        };
+
+                        const srcset = makeSrcSet(p.image);
+
+                        card.innerHTML = `
+                                <div class="h-80 bg-gray-800 relative overflow-hidden" style="aspect-ratio:16/9;">
+                                    <!-- placeholder image until we verify the real one -->
+                                    <img loading="lazy" src="https://via.placeholder.com/640x360?text=Loading..." data-src="${p.image}" alt="${p.name}" class="w-full h-full object-cover product-image transition duration-300" width="640" height="360" srcset="${srcset}" sizes="(max-width: 640px) 100vw, 33vw" />
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                                    <a href="product.html?id=${encodeURIComponent(p.id)}&name=${encodeURIComponent(p.name)}&price=${encodeURIComponent(p.price)}&image=${encodeURIComponent(p.image)}&desc=${encodeURIComponent(p.desc)}" class="px-4 py-2 border gold-border text-white hover:gold-bg hover:text-black transition">Quick View</a>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="text-lg font-bold">${p.name}</h3>
+                                <p class="text-gray-400 text-sm">${p.desc}</p>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="font-bold">$${p.price.toLocaleString()}</span>
+                                    <div class="flex gap-2">
+                                        <button class="text-gray-400 hover:gold-accent transition add-cart-btn" data-id="${p.id}">
+                                            <i data-feather="shopping-cart"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:gold-accent transition">
+                                            <i data-feather="heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>`;
+                        grid.appendChild(card);
+                        // Prefetch image and swap in when loaded (fallback to placeholder on error)
+                        const imgEl = card.querySelector('img[data-src]');
+                        if (imgEl) {
+                            const src = imgEl.getAttribute('data-src');
+                            const test = new Image();
+                            test.onload = () => { imgEl.src = src; };
+                            test.onerror = () => { imgEl.src = 'https://via.placeholder.com/640x360?text=No+Image'; };
+                            test.src = src;
+                        }
+                    });
+                    feather.replace();
+                    // wire add to cart buttons
+                    document.querySelectorAll('.add-cart-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-id');
+                            const product = products.find(p => p.id === id);
+                            if (product) {
+                                const item = { id: product.id, name: product.name, price: Number(product.price), image: product.image };
+                                if (window.addToCart) window.addToCart(item);
+                            }
+                        });
+                    });
+                });
+    </script>
+</body>
+</html>

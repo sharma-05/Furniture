@@ -1,0 +1,5 @@
+/* Product page specific styles for LUXE */
+.product-image-main { aspect-ratio: 1/1; object-fit: cover; }
+.thumbnail:hover { border-color: #D4AF37; }
+.quantity-btn { background-color: #2D2D2D; }
+.quantity-btn:hover { background-color: #3D3D3D; }

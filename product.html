@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE | Product Details</title>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/product.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <div id="navbar-container"></div>
+    <!-- Cart Modal -->
+    <div id="cart-modal-container"></div>
+
+    <!-- Breadcrumb -->
+    <section class="pt-24 pb-8 px-6">
+        <div class="container mx-auto">
+            <nav class="text-sm">
+                <a href="index.html" class="text-gray-400 hover:gold-accent transition">Home</a>
+                <span class="text-gray-500 mx-2">/</span>
+                <a href="shop.html" class="text-gray-400 hover:gold-accent transition">Shop</a>
+                <span class="text-gray-500 mx-2">/</span>
+                <span class="text-gray-200" id="breadcrumb-product">Product</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="py-8 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Product Images -->
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="mb-6">
+                        <img id="main-product-image" src="" alt="" class="w-full product-image-main rounded-lg">
+                    </div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="thumbnail border-2 border-gray-700 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="http://static.photos/furniture/320x240/10" alt="Thumbnail 1" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail border-2 border-gray-700 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="http://static.photos/furniture/320x240/11" alt="Thumbnail 2" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail border-2 border-gray-700 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="http://static.photos/furniture/320x240/12" alt="Thumbnail 3" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail border-2 border-gray-700 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="http://static.photos/furniture/320x240/13" alt="Thumbnail 4" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="mb-6">
+                        <h1 id="product-title" class="text-3xl md:text-4xl font-bold mb-2 font-serif"></h1>
+                        <p id="product-desc" class="text-gray-400 mb-6"></p>
+                        <div class="flex items-center mb-6">
+                            <div class="flex mr-4">
+                                <i data-feather="star" class="text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400"></i>
+                            </div>
+                            <span class="text-gray-400">(24 reviews)</span>
+                        </div>
+                        <p id="product-price" class="text-2xl font-bold mb-8"></p>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold mb-4">Description</h3>
+                        <p class="text-gray-400 mb-4" id="product-long-desc">Experience unparalleled comfort with our Modern Lounge Chair. Expertly crafted with premium Italian leather and a solid oak frame, this chair combines luxury with durability. The ergonomic design provides optimal support for long seating sessions, while the sleek silhouette complements any contemporary space.</p>
+                        <p class="text-gray-400">Each chair is handcrafted by skilled artisans, ensuring exceptional quality and attention to detail. The rich cognac leather develops a beautiful patina over time, making each piece truly unique.</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold mb-4">Details</h3>
+                        <ul class="text-gray-400 space-y-2">
+                            <li class="flex"><span class="w-32">Material</span><span>Italian Leather, Oak</span></li>
+                            <li class="flex"><span class="w-32">Dimensions</span><span>32" x 34" x 38"</span></li>
+                            <li class="flex"><span class="w-32">Color</span><span>Cognac</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-8">
+                        <button id="add-to-cart" class="px-8 py-3 gold-bg text-black font-bold hover:bg-opacity-90 transition">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products (optional motion) -->
+    <section class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 font-serif" data-aos="fade-up">You May Also Like</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Example related product -->
+                <a href="product.html?name=Artisan%20Table%20Lamp&price=449&image=http://static.photos/lighting/640x360/11&desc=Hand-blown%20glass%20design" class="block">
+                    <div class="product-card overflow-hidden" data-aos="zoom-in">
+                        <div class="h-60 bg-gray-800 relative overflow-hidden">
+                            <img src="http://static.photos/lighting/640x360/11" alt="Artisan Table Lamp" class="w-full h-full object-cover product-image transition duration-300">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-bold">Artisan Table Lamp</h3>
+                            <span class="font-bold">$449</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- ...repeat for more related products... -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 gold-accent">LUXE</h3>
+                    <p class="text-gray-400">Elevating homes with exceptional design since 2015.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="shop.html" class="text-gray-400 hover:gold-accent transition">All Products</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Best Sellers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:gold-accent transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:gold-accent transition"><i data-feather="pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2023 LUXE. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:gold-accent transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+      import '/src/js/main.js';
+      import '/src/js/cart.js';
+      import '/src/js/product.js';
+      import '/src/js/thumbnails.js';
+      // Dynamically load navbar and cart modal
+      fetch('/src/components/navbar.html').then(r => r.text()).then(html => {
+        document.getElementById('navbar-container').innerHTML = html;
+      });
+      fetch('/src/components/cart-modal.html').then(r => r.text()).then(html => {
+        document.getElementById('cart-modal-container').innerHTML = html;
+      });
+      AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+      feather.replace();
+      // Set product info from URL
+      const params = new URLSearchParams(window.location.search);
+      if(params.get('name')) {
+        document.getElementById('breadcrumb-product').textContent = params.get('name');
+      }
+    </script>
+</body>
+</html>

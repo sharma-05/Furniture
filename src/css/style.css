@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Base Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0A0A0A;
+    color: #F5F5F5;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Colors */
+.gold-accent { color: #D4AF37; }
+.gold-border { border-color: #D4AF37; }
+.gold-bg { background-color: #D4AF37; }
+.nav-overlay { 
+    backdrop-filter: blur(10px);
+    background-color: rgba(10, 10, 10, 0.95);
+}
+
+/* Button Styles */
+.btn-primary {
+    padding: 0.75rem 1.5rem;
+    background-color: #D4AF37;
+    color: black;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: rgba(212, 175, 55, 0.9);
+}
+
+.btn-outline {
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #D4AF37;
+    color: white;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: #D4AF37;
+    color: black;
+}
+
+/* Transitions */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+/* Product Cards */
+.product-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card img {
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card .overlay {
+    opacity: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .overlay {
+    opacity: 1;
+}
+
+/* Custom Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeUp {
+    animation: fadeUp 0.6s ease-out forwards;
+}
